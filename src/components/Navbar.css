@@ -1,0 +1,221 @@
+/* ============ WADAH UTAMA ============ */
+/* Hanya posisi & tata letak. Tanpa background, border, atau shadow. */
+.navbar-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding-top: 20px;
+}
+
+.navbar-desktop-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ============ ISI KONTEN DI DALAM KACA ============ */
+.navbar-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 16px;
+  gap: 16px;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Teks tetap kontras di atas kaca yang sangat bening */
+.navbar-link-item {
+  color: #e4e4e7;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 99px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.navbar-link-item:hover {
+  color: #ffffff;
+}
+
+.navbar-link-item.is-active {
+  color: #ffffff;
+}
+
+/* ============ TOMBOL SUARA ============ */
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-icon-btn {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.navbar-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ============ SEMBUNYIKAN MOBILE TOGGLE DI DESKTOP ============ */
+.navbar-mobile-toggle,
+.navbar-mobile-brand {
+  display: none;
+}
+
+/* ============ MENU MOBILE ============ */
+.navbar-mobile-menu {
+  position: fixed;
+  top: 94px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+.navbar-mobile-menu.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.navbar-mobile-inner {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 16px;
+  gap: 8px;
+}
+
+.navbar-mobile-link {
+  color: #e4e4e7;
+  padding: 12px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.navbar-mobile-link:hover,
+.navbar-mobile-link.is-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar-mobile-indicator {
+  width: 6px;
+  height: 6px;
+  background: #00f0ff;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #00f0ff;
+}
+
+.navbar-mobile-footer {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Visual (latar/border/radius) ditangani StarBorder. */
+.navbar-mobile-cta {
+  color: #fafafa;
+  width: 100%;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* ============ RESPONSIVE MOBILE ============ */
+@media (max-width: 767px) {
+  .navbar-root {
+    padding: 20px 16px 0;
+  }
+
+  /* Tetap tampilkan kapsul (berisi brand + sound + hamburger),
+     hanya link desktop yang disembunyikan. */
+  .navbar-desktop-wrapper {
+    display: flex;
+  }
+
+  .navbar-desktop-wrapper .glass-surface {
+    width: calc(100vw - 32px) !important;
+  }
+
+  .navbar-inner {
+    justify-content: flex-end;
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-mobile-brand {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .navbar-mobile-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+
+  .navbar-mobile-toggle:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}

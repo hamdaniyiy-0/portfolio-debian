@@ -1,0 +1,437 @@
+/* Section Education + Experience + statistik folder — gaya referensi:
+   timeline bernomor, kaca tipis, kontur topografi, folder 3D. */
+
+.experience-section {
+  isolation: isolate;
+  padding: 70px 24px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============ Kontur topografi (dekoratif) ============ */
+.experience-contours {
+  z-index: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  opacity: 0.62;
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.experience-container {
+  z-index: 1;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ============ Timeline ============ */
+/* Dua kolom (Education | Experience) dengan batas tinggi yang sama.
+   Masing-masing kolom scroll sendiri di desktop; di mobile batas
+   tinggi dilepas supaya halaman memanjang normal. */
+.experience-timeline {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 76px);
+  align-items: start;
+  max-height: min(78vh, 600px);
+  display: grid;
+}
+/* Hanya Education (Experience belum ada datanya) → satu kolom di tengah */
+.experience-timeline--single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 660px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.timeline-column {
+  flex-direction: column;
+  min-height: 0;
+  max-height: min(78vh, 600px);
+  display: flex;
+}
+
+/* Area scroll internal. Padding bawah menjaga garis/panel terakhir
+   tidak terpotong tepi scrollbar; padding kanan memberi jarak teks. */
+.timeline-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 16px;
+  padding-bottom: 24px;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff26 transparent;
+}
+.timeline-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.timeline-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.timeline-scroll::-webkit-scrollbar-thumb {
+  background: #ffffff1f;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+  border-radius: 999px;
+}
+.timeline-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ffffff38;
+  background-clip: padding-box;
+}
+
+.timeline-title {
+  color: #f4f7fb;
+  letter-spacing: -0.025em;
+  margin: 0 0 26px;
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+}
+
+.timeline-list {
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.timeline-item {
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 18px;
+  cursor: pointer;
+  display: grid;
+}
+/* Efek hover = indikator visual saja (tidak mengubah state aktif) */
+.timeline-item:hover .timeline-panel {
+  background: #ffffff0a;
+  border-color: #ffffff1c;
+}
+.timeline-item:active .timeline-panel {
+  background: #ffffff12;
+}
+
+.timeline-rail {
+  justify-content: center;
+  padding-top: 10px;
+  display: flex;
+  position: relative;
+}
+.timeline-item:not(:last-child) .timeline-rail::after {
+  content: '';
+  background: linear-gradient(180deg, #ffffff29, #ffffff08);
+  width: 1px;
+  position: absolute;
+  top: 50px;
+  bottom: -22px;
+  left: 50%;
+  transition: background 0.3s ease, opacity 0.3s ease;
+}
+.timeline-item:not(.is-active):not(:last-child) .timeline-rail::after {
+  opacity: 0.5;
+}
+
+/* Nomor urut — bisa diklik / difokus keyboard */
+.timeline-index {
+  color: #8992a2;
+  background: #ffffff08;
+  border: 1px solid #ffffff1a;
+  border-radius: 50%;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.timeline-index:hover {
+  color: #dbe6f5;
+  background: #ffffff14;
+  border-color: #ffffff2e;
+  transform: scale(1.06);
+}
+.timeline-index:focus-visible {
+  outline: 2px solid #7cc4ff;
+  outline-offset: 3px;
+}
+.timeline-item.is-active .timeline-index {
+  color: #0a0f16;
+  background: #f8fafc;
+  border-color: #fff;
+  box-shadow: 0 0 20px #ffffff2e;
+}
+
+/* Panel kaca tipis di balik tiap entri (tetap halus seperti referensi) */
+.timeline-panel {
+  background: #ffffff05;
+  border: 1px solid #ffffff0d;
+  border-radius: 16px;
+  min-width: 0;
+  padding: 14px 16px;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    opacity 0.3s ease;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+/* Item non-aktif diredupkan halus */
+.timeline-item:not(.is-active) .timeline-panel {
+  opacity: 0.55;
+}
+
+.timeline-head {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  display: grid;
+}
+
+.timeline-logo {
+  color: #cfe4ff;
+  border-radius: 8px;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  position: relative;
+}
+.timeline-logo img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 6px #00000073);
+  transition: filter 0.3s ease;
+}
+/* Logo berlatar putih bulat (mis. logo SD yang gambarnya persegi). */
+.timeline-logo img.timeline-logo__img--badge {
+  box-sizing: border-box;
+  padding: 4px;
+  background: #fff;
+  border-radius: 999px;
+}
+.timeline-item.is-active .timeline-logo img {
+  filter: drop-shadow(0 2px 10px #7cc4ff3d);
+}
+.timeline-item:not(.is-active) .timeline-logo {
+  color: #8b95a6;
+}
+
+.timeline-head h3 {
+  color: #8b93a3;
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.35;
+  transition: color 0.3s ease;
+}
+.timeline-item.is-active .timeline-head h3 {
+  color: #f5f8fc;
+}
+
+.timeline-badge {
+  color: #9aa3b2;
+  white-space: nowrap;
+  background: #ffffff08;
+  border: 1px solid #ffffff14;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+.timeline-item:not(.is-active) .timeline-badge {
+  color: #7c8594;
+}
+
+.timeline-role {
+  color: #7f8898;
+  letter-spacing: -0.012em;
+  margin: 10px 0 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+.timeline-item.is-active .timeline-role {
+  color: #d3eaff;
+}
+
+/* Pil detail kecil di bawah jurusan */
+.timeline-tag {
+  color: #8fa4bd;
+  background: #ffffff08;
+  border: 1px solid #ffffff12;
+  border-radius: 999px;
+  align-items: center;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 3px 9px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.45;
+  display: inline-flex;
+  transition:
+    color 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+.timeline-item.is-active .timeline-tag {
+  color: #a9c6e6;
+  background: #7cc4ff14;
+  border-color: #7cc4ff3d;
+}
+
+.timeline-detail {
+  color: #737d8d;
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  transition: color 0.3s ease;
+}
+
+/* ============ Kartu folder ============ */
+/* ============ Folder interaktif (React Bits) ============ */
+.experience-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 32px);
+  margin-top: clamp(64px, 8vw, 108px);
+  position: relative;
+  display: grid;
+}
+
+/* Tiap Folder diberi kolom sendiri dan selalu di tengah. */
+.card-folder-wrapper {
+  min-width: 0;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  display: flex;
+  position: relative;
+}
+
+/* Folder yang sedang dibuka/hover naik ke atas folder lain. */
+.card-folder-wrapper:hover,
+.card-folder-wrapper:focus-within {
+  z-index: 10;
+}
+
+/* ============ Responsif ============ */
+@media (width <= 980px) {
+  .experience-timeline {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+    max-height: none;
+  }
+  /* Mobile: tidak ada scroll internal, konten memanjang normal. */
+  .timeline-column {
+    max-height: none;
+  }
+  .timeline-scroll {
+    overflow: visible;
+    padding-right: 0;
+    padding-bottom: 0;
+    scrollbar-gutter: auto;
+  }
+}
+
+@media (width <= 780px) {
+  .experience-stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    width: min(100%, 480px);
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 56px;
+  }
+  .card-folder-wrapper {
+    padding-bottom: 8px;
+  }
+}
+
+@media (width <= 640px) {
+  .experience-section {
+    padding: 48px 18px 28px;
+  }
+  .timeline-title {
+    margin-bottom: 18px;
+  }
+  .timeline-list {
+    gap: 12px;
+  }
+  .timeline-item {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .timeline-index {
+    width: 30px;
+    height: 30px;
+    font-size: 0.75rem;
+  }
+  .timeline-item:not(:last-child) .timeline-rail::after {
+    top: 44px;
+  }
+  .timeline-panel {
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .timeline-head {
+    grid-template-columns: auto minmax(0, 1fr);
+    row-gap: 4px;
+  }
+  .timeline-logo,
+  .timeline-logo img {
+    width: 32px;
+    height: 32px;
+  }
+  .timeline-badge {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 2px;
+  }
+  .timeline-role {
+    margin-top: 8px;
+    font-size: 0.92rem;
+  }
+  .experience-contours {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-panel,
+  .timeline-index,
+  .timeline-tag,
+  .timeline-role,
+  .timeline-head h3,
+  .timeline-badge,
+  .timeline-rail::after {
+    transition: none;
+  }
+  .timeline-index:hover {
+    transform: none;
+  }
+  .timeline-logo img {
+    transition: none;
+  }
+}
